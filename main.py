@@ -1,5 +1,17 @@
 """Навчальна програма: обчислення факторіала цілого числа."""
 
+def read_number() -> int:
+    """Читає ціле невід'ємне число або завершує програму з повідомленням."""
+    raw = input("Введіть ціле число: ")
+    try:
+        value = int(raw)
+    except ValueError as exc:
+        raise SystemExit("Помилка: потрібно ввести ціле число.") from exc
+    if value < 0:
+        raise SystemExit("Помилка: число має бути невід'ємним.")
+    return value
+
+
 def factorial(n: int) -> int:
     """Повертає n! для невід'ємного n."""
     result = 1
@@ -9,8 +21,5 @@ def factorial(n: int) -> int:
 
 
 if __name__ == "__main__":
-    number = int(input("Введіть ціле число: "))
-    if number < 0:
-        print("Факторіал визначено лише для невід'ємних чисел.")
-    else:
-        print(f"{number}! = {factorial(number)}")
+    number = read_number()
+    print(f"{number}! = {factorial(number)}")
