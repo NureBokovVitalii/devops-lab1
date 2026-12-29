@@ -1,5 +1,8 @@
 """Навчальна програма: обчислення факторіала цілого числа."""
 
+import math
+
+
 def read_number() -> int:
     """Читає ціле невід'ємне число або завершує програму з повідомленням."""
     raw = input("Введіть ціле число: ")
@@ -13,11 +16,8 @@ def read_number() -> int:
 
 
 def factorial(n: int) -> int:
-    """Повертає n! для невід'ємного n."""
-    result = 1
-    for k in range(2, n + 1):
-        result *= k
-    return result
+    """Повертає n!; для великих n використовує оптимізовану реалізацію math."""
+    return math.factorial(n)
 
 
 if __name__ == "__main__":
